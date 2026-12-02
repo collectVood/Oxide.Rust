@@ -47,13 +47,15 @@ namespace Oxide.Game.Rust
         /// </summary>
         public override string[] DefaultReferences => new[]
         {
-            "0Harmony", "Facepunch.Network", "Facepunch.Steamworks.Posix", "Facepunch.System", "Facepunch.UnityEngine", "Facepunch.Steamworks.Win64", "Rust.Data", "Rust.FileSystem",
+            "0Harmony", "Facepunch.Network", SteamworksAssembly, "Facepunch.System", "Facepunch.UnityEngine", "Rust.Data", "Rust.FileSystem",
             "Rust.Clans", "Rust.Clans.Local", "Rust.Global", "Rust.Localization", "Rust.Platform", "Rust.Platform.Common", "Rust.Platform.Steam", "Rust.Workshop", "Rust.World",
             "System.Drawing", "UnityEngine.AIModule", "UnityEngine.AssetBundleModule", "UnityEngine.CoreModule", "UnityEngine.GridModule", "UnityEngine.ImageConversionModule",
             "UnityEngine.PhysicsModule", "UnityEngine.TerrainModule", "UnityEngine.TerrainPhysicsModule", "UnityEngine.UI", "UnityEngine.UIModule", "UnityEngine.UIElementsModule",
             "UnityEngine.UnityWebRequestAudioModule","UnityEngine.UnityWebRequestModule", "UnityEngine.UnityWebRequestTextureModule", "UnityEngine.UnityWebRequestWWWModule",
             "UnityEngine.VehiclesModule", "netstandard"
         };
+
+        private static string SteamworksAssembly => Environment.OSVersion.Platform == PlatformID.Win32NT ? "Facepunch.Steamworks.Win64" : "Facepunch.Steamworks.Posix";
 
         /// <summary>
         /// List of assemblies allowed for use in plugins
