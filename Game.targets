@@ -40,6 +40,9 @@
       <ContentX64Files Include="$(PkgOxide_References)\lib\any\x64\*.*; $(PkgOxide_SQLite)\lib\any\x64\*.*" />
       <ContentX86Files Include="$(PkgOxide_References)\lib\any\x86\*.*; $(PkgOxide_SQLite)\lib\any\x86\*.*" />
     </ItemGroup>
+    <ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
+      <ContentFiles Include="$(TargetDir)MySqlConnector.dll" />
+    </ItemGroup>
     <Message Condition="'@(CoreFiles)' != ''" Text="Bundling core files: @(CoreFiles->'%(Filename)%(Extension)', ', ')" Importance="High" />
     <Copy SourceFiles="@(CoreFiles)" DestinationFiles="@(CoreFiles->'$(ProjectDir)\bin\Bundle\$(PackageId)\$(ManagedDir)\%(RecursiveDir)%(Filename)%(Extension)')" />
     <Message Condition="'@(PatchedFiles)' != ''" Text="Bundling patched files: @(PatchedFiles->'%(Filename)%(Extension)', ', ')" Importance="High" />

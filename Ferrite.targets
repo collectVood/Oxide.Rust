@@ -14,6 +14,7 @@
     <PackageReference Include="Oxide.Core" Version="2.1.0-ferrite*" />
     <PackageReference Include="Oxide.CSharp" Version="2.1.0-ferrite*" />
     <PackageReference Include="Oxide.Unity" Version="2.1.0-ferrite*" />
+    <PackageReference Include="Oxide.MySql" Version="2.1.0-ferrite*" />
     <Reference Include="Ferrite.Engine" />
     <Reference Include="Ferrite.Engine.Math" />
     <Reference Include="Ferrite.Host" />
