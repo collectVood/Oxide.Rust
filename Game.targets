@@ -29,14 +29,14 @@
   <Target Name="AfterBuild">
     <ItemGroup>
       <CoreFiles Include="$(TargetDir)\Oxide*.dll" />
-      <ContentFiles Include="$(NuGetPackageRoot)\oxide.references\**\lib\any\$(TargetFramework)\*.*" />
-      <ContentFiles Include="$(NuGetPackageRoot)\oxide.core\**\lib\$(TargetFramework)\*.*" />
-      <ContentFiles Include="$(NuGetPackageRoot)\oxide.csharp\**\lib\any\*.*; $(NuGetPackageRoot)\oxide.csharp\**\lib\$(TargetFramework)\*.*" />
-      <ContentFiles Include="$(NuGetPackageRoot)\oxide.mysql\**\lib\$(TargetFramework)\Oxide.MySql.dll" />
-      <ContentFiles Include="$(NuGetPackageRoot)\oxide.sqlite\**\lib\any\*.*; $(NuGetPackageRoot)\oxide.sqlite\**\lib\$(TargetFramework)\*.*" />
+      <ContentFiles Include="$(PkgOxide_References)\lib\any\$(TargetFramework)\*.*" />
+      <ContentFiles Include="$(PkgOxide_Core)\lib\$(TargetFramework)\*.*" />
+      <ContentFiles Include="$(PkgOxide_CSharp)\lib\any\*.*; $(PkgOxide_CSharp)\lib\$(TargetFramework)\*.*" />
+      <ContentFiles Include="$(PkgOxide_MySql)\lib\$(TargetFramework)\Oxide.MySql.dll" />
+      <ContentFiles Include="$(PkgOxide_SQLite)\lib\any\*.*; $(PkgOxide_SQLite)\lib\$(TargetFramework)\*.*" />
       <ContentFiles Include="$(ProjectDir)\Dependencies\Base\*.dll" />
-      <ContentX64Files Include="$(NuGetPackageRoot)\oxide.references\**\lib\any\x64\*.*; $(NuGetPackageRoot)\oxide.sqlite\**\lib\any\x64\*.*" />
-      <ContentX86Files Include="$(NuGetPackageRoot)\oxide.references\**\lib\any\x86\*.*; $(NuGetPackageRoot)\oxide.sqlite\**\lib\any\x86\*.*" />
+      <ContentX64Files Include="$(PkgOxide_References)\lib\any\x64\*.*; $(PkgOxide_SQLite)\lib\any\x64\*.*" />
+      <ContentX86Files Include="$(PkgOxide_References)\lib\any\x86\*.*; $(PkgOxide_SQLite)\lib\any\x86\*.*" />
     </ItemGroup>
     <Message Condition="'@(CoreFiles)' != ''" Text="Bundling core files: @(CoreFiles->'%(Filename)%(Extension)', ', ')" Importance="High" />
     <Copy SourceFiles="@(CoreFiles)" DestinationFiles="@(CoreFiles->'$(ProjectDir)\bin\Bundle\$(PackageId)\$(ManagedDir)\%(RecursiveDir)%(Filename)%(Extension)')" />
