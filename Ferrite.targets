@@ -1,5 +1,6 @@
 <Project>
   <PropertyGroup>
+    <PackageId>$(AssemblyName)-ferrite</PackageId>
     <GamePlatform>linux</GamePlatform>
     <ManagedDir>bin</ManagedDir>
     <FerritePatcherDir Condition="'$(FerritePatcherDir)' == ''">$(MSBuildThisFileDirectory)..\Oxide.Patcher\src\bin\Release\net462</FerritePatcherDir>
