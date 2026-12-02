@@ -11,13 +11,20 @@ using References::Newtonsoft.Json;
 using References::Newtonsoft.Json.Converters;
 using References::Newtonsoft.Json.Linq;
 using UnityEngine;
+#if NET
+using Ferrite.UI;
+#else
 using UnityEngine.UI;
+#endif
 
 namespace Oxide.Game.Rust.Cui
 {
-    public sealed class JsonArrayPool<T> : IArrayPool<T>
+    public sealed class JsonArrayPool<T> : References::Newtonsoft.Json.IArrayPool<T>
     {
         public static readonly JsonArrayPool<T> Shared = new JsonArrayPool<T>();
+#if NET
+        private static readonly Oxide.Pooling.IArrayPool<T> Provider = ArrayPool<T>.Custom(arrayMaxLength: 16384, arrayMaxPerPool: 1000);
+#else
         private static readonly IArrayPoolProvider<T> Provider = GetOrCreateProvider();
 
         private static IArrayPoolProvider<T> GetOrCreateProvider()
@@ -30,6 +37,7 @@ namespace Oxide.Game.Rust.Cui
             Interface.Oxide.PoolFactory.RegisterProvider<BaseArrayPoolProvider<T>>(out var provider, 1000, 16384);
             return provider;
         }
+#endif
 
         public T[] Rent(int minimumLength) => Provider.Take(minimumLength);
         public void Return(T[] array) => Provider.Return(array);

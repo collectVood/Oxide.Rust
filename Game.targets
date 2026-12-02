@@ -5,7 +5,7 @@
     <TargetPlatform Condition="$(GamePlatform.Contains(';'))">$(GamePlatform.Split(';')[0])</TargetPlatform>
     <AssemblySearchPaths>$(AssemblySearchPaths);Dependencies;Dependencies\$(TargetPlatform)\$(ManagedDir)</AssemblySearchPaths>
   </PropertyGroup>
-  <Target Name="BeforeBuild">
+  <Target Name="BeforeBuild" Condition="'$(TargetFramework)' != 'net11.0'">
     <PropertyGroup>
       <SteamCommand>pwsh &quot;..\Steam.ps1&quot;</SteamCommand>
       <PlatformArg Condition="'$(GamePlatform)' != ''">-platform $(GamePlatform.Split(';')[0])</PlatformArg>
@@ -29,6 +29,8 @@
   <Target Name="AfterBuild">
     <ItemGroup>
       <CoreFiles Include="$(TargetDir)\Oxide*.dll" />
+    </ItemGroup>
+    <ItemGroup Condition="'$(TargetFramework)' != 'net11.0'">
       <ContentFiles Include="$(PkgOxide_References)\lib\any\$(TargetFramework)\*.*" />
       <ContentFiles Include="$(PkgOxide_Core)\lib\$(TargetFramework)\*.*" />
       <ContentFiles Include="$(PkgOxide_CSharp)\lib\any\*.*; $(PkgOxide_CSharp)\lib\$(TargetFramework)\*.*" />
@@ -72,6 +74,6 @@
     <PropertyGroup>
       <GamePlatform>$(GamePlatform.Split(';')[1])</GamePlatform>
     </PropertyGroup>
-    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Clean;Build" Properties="PackageId=$(AssemblyName)-$(GamePlatform);GamePlatform=$(GamePlatform)" />
+    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Clean;Build" Properties="PackageId=$(AssemblyName)-$(GamePlatform);GamePlatform=$(GamePlatform);TargetFramework=$(TargetFramework)" />
   </Target>
 </Project>

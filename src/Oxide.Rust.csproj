@@ -11,7 +11,7 @@
     <PackageIconUrl>icon.png</PackageIconUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
-    <TargetFramework>net48</TargetFramework>
+    <TargetFrameworks>net48;net11.0</TargetFrameworks>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <SteamAppId>258550</SteamAppId>
     <SteamBranch>public</SteamBranch>
@@ -23,13 +23,25 @@
     <GitBranch />
     <ReferencesOverride>regex:Managed/(.*).dll</ReferencesOverride>
   </PropertyGroup>
-  <ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' != 'net11.0'">
     <PackageReference Include="Oxide.References" Version="2.0.*" GeneratePathProperty="true" />
     <PackageReference Include="Oxide.Core" Version="2.0.*" GeneratePathProperty="true" />
     <PackageReference Include="Oxide.CSharp" Version="2.0.*" GeneratePathProperty="true" />
     <PackageReference Include="Oxide.MySql" Version="2.0.*" GeneratePathProperty="true" />
     <PackageReference Include="Oxide.SQLite" Version="2.0.*" GeneratePathProperty="true" />
     <PackageReference Include="Oxide.Unity" Version="2.0.*" />
+    <Reference Include="mscorlib">
+      <HintPath>Dependencies\$(TargetPlatform)\$(ManagedDir)\mscorlib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="UnityEngine" />
+    <Reference Include="UnityEngine.CoreModule" />
+    <Reference Include="UnityEngine.PhysicsModule" />
+    <Reference Include="UnityEngine.TextRenderingModule" />
+    <Reference Include="UnityEngine.UI" />
+  </ItemGroup>
+  <ItemGroup>
     <Reference Include="Assembly-CSharp" />
     <Reference Include="Assembly-CSharp-firstpass" />
     <Reference Include="BoomlagoonJSON" />
@@ -41,21 +53,11 @@
     <Reference Include="Facepunch.Unity" />
     <Reference Include="Facepunch.UnityEngine" />
     <Reference Include="Fleck" />
-    <Reference Include="mscorlib">
-      <HintPath>Dependencies\$(TargetPlatform)\$(ManagedDir)\mscorlib.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
     <Reference Include="Rust.Clans" />
     <Reference Include="Rust.Clans.Local" />
     <Reference Include="Rust.Data" />
     <Reference Include="Rust.Global" />
     <Reference Include="Rust.Platform.Common" />
-    <Reference Include="System" />
-    <Reference Include="UnityEngine" />
-    <Reference Include="UnityEngine.CoreModule" />
-    <Reference Include="UnityEngine.PhysicsModule" />
-    <Reference Include="UnityEngine.TextRenderingModule" />
-    <Reference Include="UnityEngine.UI" />
     <Reference Condition="'$(GamePlatform)' == 'linux'" Include="Facepunch.Steamworks.Posix" />
     <Reference Condition="'$(GamePlatform)' != 'linux'" Include="Facepunch.Steamworks.Win64" />
     <None Include="..\resources\icon.png" Pack="true" PackagePath="\" />
@@ -78,5 +80,6 @@
     </ItemGroup>
   </Target>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+  <Import Project="..\Ferrite.targets" Condition="'$(TargetFramework)' == 'net11.0'" />
   <Import Project="..\Game.targets" />
 </Project>

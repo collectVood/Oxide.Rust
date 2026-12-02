@@ -304,7 +304,11 @@ namespace Oxide.Game.Rust
             {
                 foreach (string name in loader.ScanDirectory(Interface.Oxide.PluginDirectory).Except(loadedPluginNames))
                 {
+#if NET
+                    unloadedPluginErrors[name] = loader.PluginErrors.TryGetValue(name, out HashSet<string> errors) ? string.Join("\n", errors) : "Unloaded"; // TODO: Localization
+#else
                     unloadedPluginErrors[name] = loader.PluginErrors.TryGetValue(name, out string msg) ? msg : "Unloaded"; // TODO: Localization
+#endif
                 }
             }
 

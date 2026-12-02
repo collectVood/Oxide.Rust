@@ -1,0 +1,47 @@
+<Project>
+  <PropertyGroup>
+    <GamePlatform>linux</GamePlatform>
+    <ManagedDir>bin</ManagedDir>
+    <FerritePatcherDir Condition="'$(FerritePatcherDir)' == ''">$(MSBuildThisFileDirectory)..\Oxide.Patcher\src\bin\Release\net462</FerritePatcherDir>
+    <FerriteToolsDir>$(MSBuildThisFileDirectory)tools\ferrite</FerriteToolsDir>
+    <FerriteManagedDir>$(MSBuildProjectDirectory)\Dependencies\$(GamePlatform)\$(ManagedDir)</FerriteManagedDir>
+    <FerritePatchProject>$(MSBuildThisFileDirectory)resources\$(GameName).Ferrite.opj</FerritePatchProject>
+    <FerritePatchStamp>$(FerriteManagedDir)\.patched</FerritePatchStamp>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Oxide.References" Version="2.1.0-ferrite*" />
+    <PackageReference Include="Oxide.Core" Version="2.1.0-ferrite*" />
+    <PackageReference Include="Oxide.CSharp" Version="2.1.0-ferrite*" />
+    <PackageReference Include="Oxide.Unity" Version="2.1.0-ferrite*" />
+    <Reference Include="Ferrite.Engine" />
+    <Reference Include="Ferrite.Engine.Math" />
+    <Reference Include="Ferrite.Host" />
+    <Reference Include="Ferrite.Physics" />
+    <Reference Include="Ferrite.Stubs" />
+    <Reference Include="Ferrite.Stubs.UGui" />
+    <Using Include="Ferrite" />
+    <FerriteServerFiles Include="$(FerriteDir)\*.dll" />
+    <FerritePatcherFiles Include="$(FerritePatcherDir)\*.*" />
+  </ItemGroup>
+  <Target Name="RequireFerriteInputs">
+    <Error Condition="!Exists('$(FerriteDir)\Assembly-CSharp.dll')" Text="Set FerriteDir to a folder with the Ferrite server assemblies." />
+    <Error Condition="!Exists('$(FerritePatcherDir)\OxidePatcher.exe')" Text="Set FerritePatcherDir to a folder with an Oxide patcher build that supports Ferrite." />
+  </Target>
+  <Target Name="PatchFerrite" BeforeTargets="ResolveAssemblyReferences" DependsOnTargets="RequireFerriteInputs;ResolvePackageAssets;ResolveTargetingPackAssets"
+          Inputs="@(FerriteServerFiles);@(FerritePatcherFiles);$(FerritePatchProject)" Outputs="$(FerritePatchStamp)">
+    <ItemGroup>
+      <FrameworkFiles Include="@(Reference->WithMetadataValue('FrameworkReferenceName', 'Microsoft.NETCore.App'))" />
+      <OxideFiles Include="@(RuntimeCopyLocalItems)" Condition="$([System.String]::Copy('%(Filename)').StartsWith('Oxide.'))" />
+      <OriginalFiles Include="$(FerriteManagedDir)\*_Original.dll" />
+    </ItemGroup>
+    <Delete Files="@(OriginalFiles)" />
+    <Copy SourceFiles="@(FrameworkFiles)" DestinationFolder="$(FerriteManagedDir)" />
+    <Copy SourceFiles="@(FerriteServerFiles)" DestinationFolder="$(FerriteManagedDir)" />
+    <Copy SourceFiles="@(OxideFiles)" DestinationFolder="$(FerriteManagedDir)" />
+    <Copy SourceFiles="@(FerritePatcherFiles)" DestinationFolder="$(FerriteToolsDir)" />
+    <Copy SourceFiles="@(OxideFiles)" DestinationFolder="$(FerriteToolsDir)" />
+    <Message Text="Patching Ferrite server assemblies in $(FerriteManagedDir)..." Importance="High" />
+    <Exec Command="&quot;$(FerriteToolsDir)\OxidePatcher.exe&quot; -c -p &quot;$(FerriteManagedDir)&quot; &quot;$(FerritePatchProject)&quot;" WorkingDirectory="$(FerriteManagedDir)" />
+    <Touch Files="$(FerritePatchStamp)" AlwaysCreate="true" />
+  </Target>
+</Project>
